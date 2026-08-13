@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0,
+               maximum-scale=1.0, user-scalable=no">
+
+<title>Build the Sentence - Year 6 English</title>
+
+<style>
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #74ebd5 0%,
+            #ACB6E5 100%
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+}
+
+
+/* =====================================================
+   GAME CONTAINER
+===================================================== */
+
+.game-container {
+    width: 100%;
+    max-width: 700px;
+
+    background: white;
+
+    border-radius: 25px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.20);
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+
+    color: #263859;
+
+    font-size: 30px;
+}
+
+.header p {
+    margin: 8px 0 20px;
+
+    color: #777;
+
+    font-size: 16px;
+}
+
+
+/* =====================================================
+   TOP INFORMATION
+===================================================== */
+
+.top-info {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    color: #444;
+
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   PROGRESS BAR
+===================================================== */
+
+.progress-container {
+    width: 100%;
+
+    height: 12px;
+
+    background: #e5e7eb;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    height: 100%;
+
+    width: 0%;
+
+    background: #4CAF50;
+
+    transition: width 0.4s ease;
+}
+
+
+/* =====================================================
+   QUESTION
+===================================================== */
+
+.question-box {
+    text-align: center;
+
+    background: #f4f8ff;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    margin-bottom: 20px;
+}
+
+.question-box h2 {
+    margin: 0 0 10px;
+
+    color: #263859;
+
+    font-size: 21px;
+}
+
+.question {
+    font-size: 18px;
+
+    font-weight: bold;
+
+    line-height: 1.5;
+
+    color: #333;
+}
+
+
+/* =====================================================
+   SENTENCE AREA
+===================================================== */
+
+.sentence-area {
+    min-height: 120px;
+
+    border: 3px dashed #9ca3af;
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    margin-bottom: 20px;
+
+    background: #fafafa;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-content: flex-start;
+
+    gap: 9px;
+}
+
+.sentence-placeholder {
+    width: 100%;
+
+    text-align: center;
+
+    color: #999;
+
+    font-size: 16px;
+
+    padding-top: 20px;
+}
+
+
+/* =====================================================
+   SELECTED WORDS
+===================================================== */
+
+.selected-word {
+    border: none;
+
+    background: #4f46e5;
+
+    color: white;
+
+    padding: 11px 15px;
+
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 5px rgba(0,0,0,0.15);
+}
+
+.selected-word:active {
+    transform: scale(0.95);
+}
+
+
+/* =====================================================
+   WORD BANK
+===================================================== */
+
+.word-bank-title {
+    font-size: 17px;
+
+    font-weight: bold;
+
+    color: #444;
+
+    margin-bottom: 10px;
+}
+
+.word-bank {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =====================================================
+   WORD BUTTONS
+===================================================== */
+
+.word-btn {
+    border: 2px solid #d1d5db;
+
+    background: white;
+
+    color: #263859;
+
+    padding: 12px 16px;
+
+    border-radius: 13px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.15s;
+}
+
+.word-btn:hover {
+    background: #eef2ff;
+}
+
+.word-btn:active {
+    transform: scale(0.94);
+}
+
+.word-btn.used {
+    opacity: 0.30;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   CONTROL BUTTONS
+===================================================== */
+
+.controls {
+    display: flex;
+
+    gap: 12px;
+
+    justify-content: center;
+
+    margin-top: 10px;
+}
+
+.control-btn {
+    border: none;
+
+    padding: 14px 24px;
+
+    border-radius: 13px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    min-width: 120px;
+}
+
+.clear-btn {
+    background: #ef4444;
+
+    color: white;
+}
+
+.check-btn {
+    background: #16a34a;
+
+    color: white;
+}
+
+.control-btn:active {
+    transform: scale(0.96);
+}
+
+
+/* =====================================================
+   FEEDBACK
+===================================================== */
+
+.feedback {
+    min-height: 45px;
+
+    text-align: center;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    margin-top: 18px;
+
+    line-height: 1.5;
+}
+
+.feedback.correct {
+    color: #15803d;
+}
+
+.feedback.wrong {
+    color: #dc2626;
+}
+
+
+/* =====================================================
+   NEXT BUTTON
+===================================================== */
+
+.next-container {
+    text-align: center;
+
+    margin-top: 10px;
+}
+
+.next-btn {
+    display: none;
+
+    border: none;
+
+    background: #7c3aed;
+
+    color: white;
+
+    padding: 15px 32px;
+
+    border-radius: 13px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.next-btn:active {
+    transform: scale(0.96);
+}
+
+
+/* =====================================================
+   RESULT SCREEN
+===================================================== */
+
+.result-screen {
+    display: none;
+
+    text-align: center;
+}
+
+.result-screen h2 {
+    color: #263859;
+
+    font-size: 30px;
+}
+
+.score-circle {
+    width: 170px;
+
+    height: 170px;
+
+    border-radius: 50%;
+
+    background: #4f46e5;
+
+    color: white;
+
+    margin: 25px auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    box-shadow:
+        0 8px 20px rgba(79,70,229,0.30);
+}
+
+.score-number {
+    font-size: 42px;
+
+    font-weight: bold;
+}
+
+.score-label {
+    font-size: 15px;
+}
+
+.result-message {
+    font-size: 20px;
+
+    font-weight: bold;
+
+    margin: 20px;
+}
+
+.restart-btn {
+    border: none;
+
+    background: #16a34a;
+
+    color: white;
+
+    padding: 16px 35px;
+
+    border-radius: 13px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+    text-align: center;
+
+    color: #999;
+
+    font-size: 12px;
+
+    margin-top: 20px;
+}
+
+
+/* =====================================================
+   MOBILE / IPHONE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 8px;
+
+        align-items: flex-start;
+    }
+
+    .game-container {
+        margin-top: 8px;
+
+        padding: 18px;
+
+        border-radius: 20px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .header p {
+        font-size: 14px;
+    }
+
+    .question-box {
+        padding: 18px;
+    }
+
+    .question-box h2 {
+        font-size: 18px;
+    }
+
+    .question {
+        font-size: 17px;
+    }
+
+    .sentence-area {
+        min-height: 115px;
+
+        padding: 14px;
+    }
+
+    .word-btn {
+        font-size: 15px;
+
+        padding: 11px 13px;
+    }
+
+    .selected-word {
+        font-size: 15px;
+
+        padding: 10px 12px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .control-btn {
+        width: 100%;
+    }
+
+    .next-btn {
+        width: 100%;
+    }
+
+    .score-circle {
+        width: 145px;
+
+        height: 145px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="game-container">
+
+
+    <!-- =================================================
+         GAME SCREEN
+    ================================================== -->
+
+    <div id="gameScreen">
+
+
+        <div class="header">
+
+            <h1>🧩 Build the Sentence</h1>
+
+            <p>
+                Year 6 English
+            </p>
+
+        </div>
+
+
+        <div class="top-info">
+
+            <span id="questionNumber">
+                Question 1 / 10
+            </span>
+
+            <span id="score">
+                Score: 0
+            </span>
+
+        </div>
+
+
+        <div class="progress-container">
+
+            <div
+                class="progress-bar"
+                id="progressBar">
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION -->
+
+        <div class="question-box">
+
+            <h2>
+                Build the correct sentence:
+            </h2>
+
+            <div
+                class="question"
+                id="questionText">
+            </div>
+
+        </div>
+
+
+        <!-- SELECTED SENTENCE -->
+
+        <div
+            class="sentence-area"
+            id="sentenceArea">
+
+            <div
+                class="sentence-placeholder"
+                id="placeholder">
+                Tap the words below to build your sentence.
+            </div>
+
+        </div>
+
+
+        <!-- WORD BANK -->
+
+        <div class="word-bank-title">
+
+            Word Bank:
+
+        </div>
+
+
+        <div
+            class="word-bank"
+            id="wordBank">
+
+        </div>
+
+
+        <!-- CONTROLS -->
+
+        <div class="controls">
+
+            <button
+                class="control-btn clear-btn"
+                onclick="clearSentence()">
+
+                ↩ CLEAR
+
+            </button>
+
+
+            <button
+                class="control-btn check-btn"
+                onclick="checkAnswer()">
+
+                ✓ CHECK ANSWER
+
+            </button>
+
+        </div>
+
+
+        <!-- FEEDBACK -->
+
+        <div
+            class="feedback"
+            id="feedback">
+        </div>
+
+
+        <!-- NEXT -->
+
+        <div class="next-container">
+
+            <button
+                class="next-btn"
+                id="nextButton"
+                onclick="nextQuestion()">
+
+                Next Question ➜
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         RESULT SCREEN
+    ================================================== -->
+
+    <div
+        class="result-screen"
+        id="resultScreen">
+
+        <h2>
+            🎉 Game Complete!
+        </h2>
+
+        <p>
+            You have completed all 10 questions.
+        </p>
+
+
+        <div class="score-circle">
+
+            <div
+                class="score-number"
+                id="finalScore">
+                0
+            </div>
+
+            <div class="score-label">
+                POINTS
+            </div>
+
+        </div>
+
+
+        <div
+            class="result-message"
+            id="resultMessage">
+        </div>
+
+
+        <button
+            class="restart-btn"
+            onclick="restartGame()">
+
+            🔄 Play Again
+
+        </button>
+
+    </div>
+
+
+    <div class="footer">
+
+        Year 6 English • Sentence Builder
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================================
+   QUESTION DATABASE
+===================================================== */
+
+const questions = [
+
+    {
+        prompt: "I go to school every day.",
+        words: [
+            "I",
+            "go",
+            "to",
+            "school",
+            "every",
+            "day."
+        ]
+    },
+
+    {
+        prompt: "She is reading a book in the library.",
+        words: [
+            "She",
+            "is",
+            "reading",
+            "a",
+            "book",
+            "in",
+            "the",
+            "library."
+        ]
+    },
+
+    {
+        prompt: "Ali played football yesterday.",
+        words: [
+            "Ali",
+            "played",
+            "football",
+            "yesterday."
+        ]
+    },
+
+    {
+        prompt: "My mother cooks dinner every evening.",
+        words: [
+            "My",
+            "mother",
+            "cooks",
+            "dinner",
+            "every",
+            "evening."
+        ]
+    },
+
+    {
+        prompt: "The children are playing in the park.",
+        words: [
+            "The",
+            "children",
+            "are",
+            "playing",
+            "in",
+            "the",
+            "park."
+        ]
+    },
+
+    {
+        prompt: "We will visit our grandmother tomorrow.",
+        words: [
+            "We",
+            "will",
+            "visit",
+            "our",
+            "grandmother",
+            "tomorrow."
+        ]
+    },
+
+    {
+        prompt: "Ahmad and John are good friends.",
+        words: [
+            "Ahmad",
+            "and",
+            "John",
+            "are",
+            "good",
+            "friends."
+        ]
+    },
+
+    {
+        prompt: "Siti has finished her homework.",
+        words: [
+            "Siti",
+            "has",
+            "finished",
+            "her",
+            "homework."
+        ]
+    },
+
+    {
+        prompt: "The teacher explained the lesson clearly.",
+        words: [
+            "The",
+            "teacher",
+            "explained",
+            "the",
+            "lesson",
+            "clearly."
+        ]
+    },
+
+    {
+        prompt: "We should always respect our teachers.",
+        words: [
+            "We",
+            "should",
+            "always",
+            "respect",
+            "our",
+            "teachers."
+        ]
+    }
+
+];
+
+
+/* =====================================================
+   GAME VARIABLES
+===================================================== */
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let selectedWords = [];
+
+let currentWords = [];
+
+let answered = false;
+
+
+/* =====================================================
+   SHUFFLE FUNCTION
+===================================================== */
+
+function shuffle(array) {
+
+    let newArray = [...array];
+
+    for (
+        let i = newArray.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(
+                Math.random() * (i + 1)
+            );
+
+        [
+            newArray[i],
+            newArray[j]
+        ] =
+        [
+            newArray[j],
+            newArray[i]
+        ];
+
+    }
+
+    return newArray;
+}
+
+
+/* =====================================================
+   LOAD QUESTION
+===================================================== */
+
+function loadQuestion() {
+
+    answered = false;
+
+    selectedWords = [];
+
+    const q =
+        questions[currentQuestion];
+
+    currentWords =
+        shuffle(q.words);
+
+
+    /* Question number */
+
+    document.getElementById(
+        "questionNumber"
+    ).textContent =
+        "Question " +
+        (currentQuestion + 1) +
+        " / " +
+        questions.length;
+
+
+    /* Score */
+
+    document.getElementById(
+        "score"
+    ).textContent =
+        "Score: " + score;
+
+
+    /* Question */
+
+    document.getElementById(
+        "questionText"
+    ).textContent =
+        "Arrange the words to make a correct sentence.";
+
+
+    /* Clear sentence */
+
+    renderSentence();
+
+
+    /* Render words */
+
+    renderWordBank();
+
+
+    /* Clear feedback */
+
+    document.getElementById(
+        "feedback"
+    ).textContent = "";
+
+    document.getElementById(
+        "feedback"
+    ).className =
+        "feedback";
+
+
+    /* Hide next */
+
+    document.getElementById(
+        "nextButton"
+    ).style.display =
+        "none";
+
+
+    /* Progress */
+
+    const progress =
+        (currentQuestion /
+        questions.length) * 100;
+
+    document.getElementById(
+        "progressBar"
+    ).style.width =
+        progress + "%";
+
+}
+
+
+/* =====================================================
+   RENDER WORD BANK
+===================================================== */
+
+function renderWordBank() {
+
+    const bank =
+        document.getElementById(
+            "wordBank"
+        );
+
+    bank.innerHTML = "";
+
+
+    currentWords.forEach(
+        (word, index) => {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+            button.className =
+                "word-btn";
+
+            button.textContent =
+                word;
+
+
+            /*
+             * Check whether this word
+             * has already been selected.
+             */
+
+            if (
+                selectedWords.some(
+                    item =>
+                    item.index === index
+                )
+            ) {
+
+                button.classList.add(
+                    "used"
+                );
+
+            }
+
+
+            button.onclick =
+                function() {
+
+                    selectWord(
+                        word,
+                        index
+                    );
+
+                };
+
+
+            bank.appendChild(button);
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   SELECT WORD
+===================================================== */
+
+function selectWord(
+    word,
+    index
+) {
+
+    if (answered) {
+        return;
+    }
+
+
+    /*
+     * Prevent selecting the same
+     * physical word twice.
+     */
+
+    const alreadySelected =
+        selectedWords.some(
+            item =>
+            item.index === index
+        );
+
+
+    if (alreadySelected) {
+        return;
+    }
+
+
+    selectedWords.push({
+
+        word: word,
+
+        index: index
+
+    });
+
+
+    renderSentence();
+
+    renderWordBank();
+
+}
+
+
+/* =====================================================
+   RENDER SELECTED SENTENCE
+===================================================== */
+
+function renderSentence() {
+
+    const area =
+        document.getElementById(
+            "sentenceArea"
+        );
+
+    area.innerHTML = "";
+
+
+    if (selectedWords.length === 0) {
+
+        const placeholder =
+            document.createElement(
+                "div"
+            );
+
+        placeholder.className =
+            "sentence-placeholder";
+
+        placeholder.textContent =
+            "Tap the words below to build your sentence.";
+
+        area.appendChild(
+            placeholder
+        );
+
+        return;
+
+    }
+
+
+    selectedWords.forEach(
+        (item, position) => {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+            button.className =
+                "selected-word";
+
+            button.textContent =
+                item.word;
+
+
+            /*
+             * Tap a selected word
+             * to remove it.
+             */
+
+            button.onclick =
+                function() {
+
+                    removeWord(position);
+
+                };
+
+
+            area.appendChild(
+                button
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   REMOVE WORD
+===================================================== */
+
+function removeWord(position) {
+
+    if (answered) {
+        return;
+    }
+
+
+    selectedWords.splice(
+        position,
+        1
+    );
+
+
+    renderSentence();
+
+    renderWordBank();
+
+}
+
+
+/* =====================================================
+   CLEAR SENTENCE
+===================================================== */
+
+function clearSentence() {
+
+    if (answered) {
+        return;
+    }
+
+
+    selectedWords = [];
+
+
+    renderSentence();
+
+    renderWordBank();
+
+
+    document.getElementById(
+        "feedback"
+    ).textContent = "";
+
+}
+
+
+/* =====================================================
+   CHECK ANSWER
+===================================================== */
+
+function checkAnswer() {
+
+    if (answered) {
+        return;
+    }
+
+
+    /*
+     * Do not allow empty answer.
+     */
+
+    if (selectedWords.length === 0) {
+
+        const feedback =
+            document.getElementById(
+                "feedback"
+            );
+
+        feedback.textContent =
+            "⚠️ Please choose some words first.";
+
+        feedback.className =
+            "feedback wrong";
+
+        return;
+
+    }
+
+
+    const userSentence =
+        selectedWords
+        .map(item => item.word)
+        .join(" ");
+
+
+    const correctSentence =
+        questions[currentQuestion]
+        .words
+        .join(" ");
+
+
+    /*
+     * Compare the complete sentence.
+     */
+
+    if (
+        userSentence ===
+        correctSentence
+    ) {
+
+        answered = true;
+
+
+        score += 10;
+
+
+        document.getElementById(
+            "score"
+        ).textContent =
+            "Score: " + score;
+
+
+        const feedback =
+            document.getElementById(
+                "feedback"
+            );
+
+
+        feedback.textContent =
+            "🎉 Excellent! Correct sentence! +10 points";
+
+
+        feedback.className =
+            "feedback correct";
+
+
+        document.getElementById(
+            "nextButton"
+        ).style.display =
+            "inline-block";
+
+
+        /*
+         * Disable word buttons.
+         */
+
+        document
+        .querySelectorAll(".word-btn")
+        .forEach(
+            button => {
+
+                button.classList.add(
+                    "used"
+                );
+
+            }
+        );
+
+    }
+
+    else {
+
+        const feedback =
+            document.getElementById(
+                "feedback"
+            );
+
+
+        feedback.innerHTML =
+            "❌ Not quite. Check the word order and try again.";
+
+        feedback.className =
+            "feedback wrong";
+
+    }
+
+}
+
+
+/* =====================================================
+   NEXT QUESTION
+===================================================== */
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if (
+        currentQuestion <
+        questions.length
+    ) {
+
+        loadQuestion();
+
+    }
+
+    else {
+
+        showResult();
+
+    }
+
+}
+
+
+/* =====================================================
+   SHOW RESULT
+===================================================== */
+
+function showResult() {
+
+    document.getElementById(
+        "gameScreen"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "resultScreen"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "finalScore"
+    ).textContent =
+        score;
+
+
+    let message = "";
+
+
+    if (score === 100) {
+
+        message =
+            "🏆 Perfect! Excellent English!";
+
+    }
+
+    else if (score >= 80) {
+
+        message =
+            "🌟 Great job! Keep it up!";
+
+    }
+
+    else if (score >= 60) {
+
+        message =
+            "👍 Good work! Keep practising!";
+
+    }
+
+    else if (score >= 40) {
+
+        message =
+            "💪 Good effort! You can improve!";
+
+    }
+
+    else {
+
+        message =
+            "📚 Keep practising. Don't give up!";
+
+    }
+
+
+    document.getElementById(
+        "resultMessage"
+    ).textContent =
+        message;
+
+}
+
+
+/* =====================================================
+   RESTART GAME
+===================================================== */
+
+function restartGame() {
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    selectedWords = [];
+
+
+    document.getElementById(
+        "gameScreen"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "resultScreen"
+    ).style.display =
+        "none";
+
+
+    loadQuestion();
+
+}
+
+
+/* =====================================================
+   START GAME
+===================================================== */
+
+loadQuestion();
+
+
+</script>
+
+</body>
+</html>
